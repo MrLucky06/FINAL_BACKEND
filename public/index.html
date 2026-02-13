@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recipe Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.webp" alt="Logo">
+    <h1>Recipe Hub</h1>
+  </div>
+  <button id="logout-btn" class="hidden" onclick="logout()">Logout</button>
+</header>
+
+<div class="menu hidden">
+  <button onclick="showPage('profile')">Profile</button>
+  <button onclick="showPage('all-recipes')">All Recipes</button>
+  <button onclick="showPage('saved-recipes')">Saved</button>
+  <button onclick="showPage('add-recipe')">Add Recipe</button>
+</div>
+
+<main>
+
+  <!-- LOGIN PAGE -->
+  <section id="login-page">
+    <h2>Login</h2>
+    <input id="login-email" placeholder="Email">
+    <input id="login-password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p>No account? <button onclick="showRegister()">Create one</button></p>
+  </section>
+
+  <!-- REGISTER PAGE -->
+  <section id="register-page" class="hidden">
+    <h2>Create Account</h2>
+    <input id="reg-username" placeholder="Username">
+    <input id="reg-email" placeholder="Email">
+    <input id="reg-password" type="password" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <p>Already have an account? <button onclick="showLogin()">Login</button></p>
+  </section>
+
+  <!-- PROFILE PAGE -->
+  <section id="profile" class="hidden">
+    <h2>My Profile</h2>
+    <div id="user-info"></div>
+    <h3>My Recipes</h3>
+    <div id="my-recipes" class="grid"></div>
+  </section>
+
+  <!-- ALL RECIPES PAGE -->
+  <section id="all-recipes" class="hidden">
+    <h2>All Recipes</h2>
+    <input id="search" placeholder="Search Recipes">
+    <div id="all-recipes-list" class="grid"></div>
+  </section>
+
+  <!-- SAVED RECIPES PAGE -->
+  <section id="saved-recipes" class="hidden">
+    <h2>Saved Recipes</h2>
+    <div id="saved-recipes-list" class="grid"></div>
+  </section>
+
+  <!-- ADD RECIPE PAGE -->
+  <section id="add-recipe" class="hidden">
+    <h2>Add New Recipe</h2>
+    <input id="add-title" placeholder="Recipe Title">
+    <input type="file" id="add-image" accept="image/*">
+    <textarea id="add-ingredients" placeholder="Ingredients (comma separated)"></textarea>
+    <textarea id="add-instructions" placeholder="Instructions"></textarea>
+    <button onclick="createRecipe()">Publish</button>
+  </section>
+
+  <!-- MODAL FOR RECIPE DETAILS -->
+  <div id="recipe-modal" class="hidden">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <img id="modal-image">
+      <h3 id="modal-title"></h3>
+      <p><strong>Ingredients:</strong> <span id="modal-ingredients"></span></p>
+      <p><strong>Instructions:</strong> <span id="modal-instructions"></span></p>
+      <button id="save-btn"></button>
+      <button id="delete-btn" class="hidden" style="margin-left:10px;background:#ff4b4b;">Delete</button>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
